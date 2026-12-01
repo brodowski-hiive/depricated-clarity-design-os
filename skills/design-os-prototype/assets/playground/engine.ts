@@ -76,6 +76,8 @@ export interface Lock<S> {
 
 export interface PlaygroundConfig<Os extends readonly Option[] = readonly Option[]> {
   options: Os;
+  /** Show the Desktop / Phone switch. On unless set to false (for desktop-only prototypes). */
+  device?: boolean;
   /** One-click scenarios, shown first. Values not listed fall back to defaults. */
   presets?: Preset<SettingsOf<Os>>[];
   locks?: Lock<SettingsOf<Os>>[];
@@ -176,4 +178,75 @@ export function activePreset(config: PlaygroundConfig, settings: AnySettings): s
 
 export function hiddenByUrl(): boolean {
   return new URLSearchParams(globalThis.location.search).get("playground") === "off";
+}
+
+/*
+ * Device. `?device=phone` shows the prototype inside a phone frame. The frame
+ * holds an iframe of this same page at phone width, so the app's own
+ * breakpoints and media queries respond as they would on a real phone.
+ * The copy inside the frame gets `?pg-frame=1`: it renders the app only, and
+ * takes its settings from the outer page.
+ */
+export type Device = "desktop" | "phone";
+
+export const DEVICES: Record<Device, Choice> = {
+  desktop: { label: "Desktop", description: "The prototype at your window's width." },
+  phone: { label: "Phone", description: "In a 390px phone frame, using the app's mobile layout." },
+};
+
+const FRAME_PARAM = "pg-frame";
+
+export function readDevice(): Device {
+  return new URLSearchParams(globalThis.location.search).get("device") === "phone"
+    ? "phone"
+    : "desktop";
+}
+
+export function writeDevice(device: Device) {
+  const url = new URL(globalThis.location.href);
+  if (device === "phone") {
+    url.searchParams.set("device", "phone");
+  } else {
+    url.searchParams.delete("device");
+  }
+  globalThis.history.replaceState(null, "", url);
+}
+
+/** True inside the phone frame's iframe. */
+export function insideFrame(): boolean {
+  return new URLSearchParams(globalThis.location.search).get(FRAME_PARAM) === "1";
+}
+
+/** This page's URL for the phone frame's iframe. */
+export function frameUrl(): string {
+  const url = new URL(globalThis.location.href);
+  url.searchParams.delete("device");
+  url.searchParams.set(FRAME_PARAM, "1");
+  return url.toString();
+}
+
+/** Messages between the outer page and the copy inside the phone frame. */
+export type FrameMessage =
+  | { type: "pg-settings"; settings: AnySettings }
+  | { type: "pg-ready" }
+  | { type: "pg-key"; key: string };
+
+/*
+ * Holiday season. From Dec 12 through Dec 31, 2026 (the viewer's local time),
+ * every playground shows the snowday style, whatever style the prototype
+ * installed, and goes back to its own style by itself on Jan 1, 2027.
+ * `?snowday=1` turns it on outside those dates (to try it early);
+ * `?snowday=0` turns it off.
+ */
+const SNOW_SEASON = { from: new Date(2026, 11, 12), until: new Date(2027, 0, 1) };
+
+export function snowSeason(now: Date = new Date()): boolean {
+  const forced = new URLSearchParams(globalThis.location.search).get("snowday");
+  if (forced === "1") {
+    return true;
+  }
+  if (forced === "0") {
+    return false;
+  }
+  return now >= SNOW_SEASON.from && now < SNOW_SEASON.until;
 }

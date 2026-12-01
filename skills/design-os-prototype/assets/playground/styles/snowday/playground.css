@@ -1,0 +1,787 @@
+/*
+ * Playground panel, snowday style. Copied verbatim by design-os-prototype
+ * in place of the default playground.css.
+ *
+ * The dopetycoon pixel window dressed for the holidays: berry title bar with
+ * pixel snow on top and falling inside it, ice-blue graph paper, holly and
+ * gold tabs. Deliberately unlike Alloy so it reads as a prototype tool, not
+ * part of the app. Everything is scoped under .retro and uses its own palette
+ * and pixel fonts (needs @fontsource/press-start-2p and @fontsource/vt323
+ * installed in the prototype). The snowball layer is .retro.retro-snow-layer.
+ */
+@import "@fontsource/press-start-2p/latin-400.css";
+@import "@fontsource/vt323/latin-400.css";
+
+.retro {
+  --retro-ink: #1b2a4a;
+  --retro-cream: #e6f1fc;
+  --retro-paper: #ffffff;
+  --retro-berry: #d9394a;
+  --retro-berry-dark: #a8243a;
+  --retro-ice: #b8d6f2;
+  --retro-orange: #ff8a8a;
+  --retro-yellow: #ffd966;
+  --retro-pink: #f6b3bd;
+  --retro-holly: #8fd19e;
+  --retro-sky: #8ec5ef;
+  /* Pixel snow resting on a ledge: white scallops with an ink underside, 16x4 art pixels at 3px. */
+  --retro-snowcap: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 4' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' d='M0 0h16v1H0zM0 1h5v1H0zM7 1h6v1H7zM15 1h1v1h-1zM1 2h3v1H1zM8 2h4v1H8z'/%3E%3Cpath fill='%231b2a4a' d='M5 1h2v1H5zM13 1h2v1h-2zM0 2h1v1H0zM4 2h1v1H4zM7 2h1v1H7zM12 2h1v1h-1zM15 2h1v1h-1zM1 3h3v1H1zM8 3h4v1H8z'/%3E%3C/svg%3E");
+
+  color: var(--retro-ink);
+  font-family: "VT323", monospace;
+  font-size: 17px;
+  line-height: 1.1;
+  letter-spacing: 0;
+  text-align: left;
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+}
+
+.retro,
+.retro *,
+.retro *::before,
+.retro *::after {
+  box-sizing: border-box;
+}
+
+.retro-root {
+  position: fixed;
+  z-index: 2147483000;
+}
+
+.retro button {
+  cursor: pointer;
+  color: inherit;
+}
+
+.retro :focus-visible {
+  outline: 3px dashed var(--retro-ink);
+  outline-offset: 2px;
+}
+
+/* ---------- Launcher button ---------- */
+
+.retro-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 22px 18px 12px;
+  border: 3px solid var(--retro-ink);
+  background: var(--retro-berry);
+  color: var(--retro-paper);
+  box-shadow:
+    inset -3px -3px 0 var(--retro-berry-dark),
+    6px 6px 0 var(--retro-ink);
+  font-family: "Press Start 2P", monospace;
+  font-size: 12px;
+  line-height: 1;
+  text-transform: uppercase;
+  transition: none;
+}
+
+.retro-button:hover {
+  translate: -2px -2px;
+  box-shadow:
+    inset -3px -3px 0 var(--retro-berry-dark),
+    8px 8px 0 var(--retro-ink);
+}
+
+.retro-button:active {
+  translate: 6px 6px;
+  box-shadow:
+    inset 3px 3px 0 var(--retro-berry-dark),
+    0 0 0 var(--retro-ink);
+}
+
+/* ---------- Window ---------- */
+
+.retro-window {
+  display: flex;
+  flex-direction: column;
+  width: min(380px, calc(100vw - 24px));
+  /* Fixed height: the window is pinned bottom-right, so a height that followed
+     its content would make the title bar jump as notes come and go. */
+  height: min(560px, calc(100vh - 48px));
+  max-height: calc(100vh - 48px);
+  border: 3px solid var(--retro-ink);
+  background: var(--retro-cream);
+  box-shadow: 8px 8px 0 var(--retro-ink);
+  /* The body's layout responds to the window's width (see "Wide window" below). */
+  container: retro-window / inline-size;
+  transform-origin: bottom right;
+  animation: retro-boot 240ms steps(4, end);
+}
+
+@keyframes retro-boot {
+  from {
+    scale: 0.25;
+    opacity: 0;
+  }
+}
+
+.retro-titlebar {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 8px 8px 12px;
+  border-bottom: 3px solid var(--retro-ink);
+  background-color: var(--retro-berry);
+  /* Pixel snow falling past the title: two layers of square flakes drifting at different speeds. */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='30' shape-rendering='crispEdges'%3E%3Crect x='4' y='6' width='3' height='3' fill='%23fff'/%3E%3Crect x='22' y='20' width='3' height='3' fill='%23fff'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='22' shape-rendering='crispEdges'%3E%3Crect x='14' y='3' width='3' height='3' fill='%23fff' fill-opacity='.55'/%3E%3C/svg%3E");
+  animation: retro-flurry 6s steps(40) infinite;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.retro-titlebar:active {
+  cursor: grabbing;
+}
+
+.retro-titlebar h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 4px 6px 3px;
+  border: 3px solid var(--retro-ink);
+  background: var(--retro-paper);
+  font-family: "Press Start 2P", monospace;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.retro-controls {
+  display: flex;
+  gap: 6px;
+}
+
+.retro-controls > * {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 3px solid var(--retro-ink);
+  background: var(--retro-cream);
+  box-shadow: inset -2px -2px 0 var(--retro-ice);
+}
+
+.retro-controls button:hover {
+  background: var(--retro-yellow);
+  box-shadow: inset -2px -2px 0 #d9a92c;
+}
+
+.retro-controls button:active {
+  box-shadow: inset 2px 2px 0 #d9a92c;
+}
+
+.retro-shortcut {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 3px 12px 2px;
+  border-bottom: 3px solid var(--retro-ink);
+  background: var(--retro-paper);
+  font-size: 16px;
+  line-height: 16px;
+  opacity: 0.85;
+}
+
+/* ---------- Body: option groups on a lilac grid ---------- */
+
+.retro-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 22px;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 24px 16px 16px;
+  background-color: #dcebfa;
+  background-image:
+    linear-gradient(to right, rgb(142 197 239 / 0.6) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(142 197 239 / 0.6) 1px, transparent 1px);
+  background-size: 16px 16px;
+  scrollbar-color: var(--retro-ink) var(--retro-cream);
+}
+
+.retro-group {
+  --accent: var(--retro-holly);
+
+  position: relative;
+  margin: 0;
+  padding: 18px 10px 8px;
+  border: 3px solid var(--retro-ink);
+  background: var(--retro-paper);
+  box-shadow: 4px 4px 0 var(--retro-ink);
+}
+
+.retro-group[data-accent="1"] {
+  --accent: var(--retro-pink);
+}
+
+.retro-group[data-accent="2"] {
+  --accent: var(--retro-sky);
+}
+
+.retro-group[data-accent="3"] {
+  --accent: var(--retro-yellow);
+}
+
+.retro-group[data-accent="holiday"] {
+  --accent: var(--retro-holly);
+}
+
+/* A tab chip sitting on the group's top border. */
+.retro-group-label {
+  position: absolute;
+  top: -12px;
+  left: 10px;
+  margin: 0;
+  padding: 5px 8px 4px;
+  border: 3px solid var(--retro-ink);
+  background: var(--accent);
+  font-family: "Press Start 2P", monospace;
+  font-size: 9px;
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* One control (choice, toggle or slider) inside a group. */
+.retro-control {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.retro-control + .retro-control {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 2px dashed rgb(27 42 74 / 0.25);
+}
+
+.retro-control-label {
+  padding: 0 6px 2px;
+  font-size: 18px;
+  line-height: 18px;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.retro-option {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 6px;
+  cursor: pointer;
+}
+
+.retro-option:hover {
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.retro-option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Square pixel radio: empty box, solid block when picked. */
+.retro-radio,
+.retro-check {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  border: 3px solid var(--retro-ink);
+  background: #fff;
+  box-shadow: inset 2px 2px 0 var(--retro-ice);
+}
+
+.retro-option input:checked + .retro-radio {
+  background: var(--accent);
+  box-shadow:
+    inset 0 0 0 3px #fff,
+    inset 0 0 0 12px var(--retro-ink);
+}
+
+/* Toggles: the same box with a pixel X when on. */
+.retro-option input:checked + .retro-check {
+  background: var(--accent)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 6' shape-rendering='crispEdges'%3E%3Cpath fill='%231b2a4a' d='M0 0h1v1H0zM5 0h1v1H5zM1 1h1v1H1zM4 1h1v1H4zM2 2h2v2H2zM1 4h1v1H1zM4 4h1v1H4zM0 5h1v1H0zM5 5h1v1H5z'/%3E%3C/svg%3E")
+    center / 12px 12px no-repeat;
+  box-shadow: none;
+}
+
+.retro-option input:focus-visible + .retro-radio,
+.retro-option input:focus-visible + .retro-check {
+  outline: 3px dashed var(--retro-ink);
+  outline-offset: 2px;
+}
+
+.retro-option-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.retro-option-label {
+  font-size: 22px;
+  line-height: 20px;
+}
+
+.retro-option-description {
+  font-size: 17px;
+  line-height: 16px;
+  opacity: 0.75;
+}
+
+.retro-option input:checked ~ .retro-option-text .retro-option-label {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+/* Locked (forced by another setting or the screen): greyed out, with a padlock note. */
+.retro-control:disabled .retro-option,
+.retro-control:disabled .retro-range {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.retro-control:disabled .retro-option:hover {
+  background: none;
+}
+
+.retro-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 6px 2px;
+  padding: 4px 8px;
+  border: 2px dashed var(--retro-ink);
+  font-size: 17px;
+  line-height: 16px;
+}
+
+.retro-note svg {
+  flex-shrink: 0;
+}
+
+/* Slider: chunky track, square pixel thumb. */
+.retro-range {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 6px;
+}
+
+.retro-range input {
+  appearance: none;
+  width: 100%;
+  height: 14px;
+  margin: 0;
+  border: 3px solid var(--retro-ink);
+  background: #fff;
+  box-shadow: inset 2px 2px 0 var(--retro-ice);
+  cursor: pointer;
+}
+
+.retro-range input::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 26px;
+  border: 3px solid var(--retro-ink);
+  border-radius: 0;
+  background: var(--accent);
+  box-shadow: inset -3px -3px 0 rgb(27 42 74 / 0.25);
+}
+
+.retro-range input::-moz-range-thumb {
+  width: 12px;
+  height: 20px;
+  border: 3px solid var(--retro-ink);
+  border-radius: 0;
+  background: var(--accent);
+  box-shadow: inset -3px -3px 0 rgb(27 42 74 / 0.25);
+}
+
+.retro-range input:focus-visible {
+  outline: 3px dashed var(--retro-ink);
+  outline-offset: 4px;
+}
+
+.retro-range-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 17px;
+  line-height: 16px;
+  opacity: 0.75;
+}
+
+/* ---------- Footer: Copy link and Reset ---------- */
+
+.retro-foot {
+  display: flex;
+  flex-shrink: 0;
+  gap: 10px;
+  padding: 10px 26px 10px 12px;
+  border-top: 3px solid var(--retro-ink);
+  background: var(--retro-cream);
+}
+
+.retro-foot-button {
+  padding: 7px 10px 6px;
+  border: 3px solid var(--retro-ink);
+  background: var(--retro-paper);
+  box-shadow: 3px 3px 0 var(--retro-ink);
+  font-family: "Press Start 2P", monospace;
+  font-size: 9px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.retro-foot-button:hover {
+  background: var(--retro-yellow);
+}
+
+.retro-foot-button:active {
+  translate: 3px 3px;
+  box-shadow: none;
+}
+
+/* "Link copied" bubble, just above the footer. */
+.retro-toast {
+  position: absolute;
+  right: 12px;
+  bottom: 62px;
+  left: 12px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border: 3px solid var(--retro-ink);
+  background: var(--retro-yellow);
+  box-shadow: 4px 4px 0 var(--retro-ink);
+  font-size: 17px;
+  line-height: 16px;
+  animation: retro-boot 160ms steps(3, end);
+}
+
+.retro-toast[hidden] {
+  display: none;
+}
+
+.retro-toast strong {
+  font-family: "Press Start 2P", monospace;
+  font-size: 9px;
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* ---------- Resizing ---------- */
+
+/* Invisible strips along each edge and squares on each corner, straddling the border. */
+.retro-resize {
+  position: absolute;
+  z-index: 1;
+  touch-action: none;
+}
+
+.retro-resize[data-edge="n"],
+.retro-resize[data-edge="s"] {
+  left: 12px;
+  right: 12px;
+  height: 10px;
+  cursor: ns-resize;
+}
+
+.retro-resize[data-edge="e"],
+.retro-resize[data-edge="w"] {
+  top: 12px;
+  bottom: 12px;
+  width: 10px;
+  cursor: ew-resize;
+}
+
+.retro-resize[data-edge="n"],
+.retro-resize[data-edge="ne"],
+.retro-resize[data-edge="nw"] {
+  top: -6px;
+}
+
+.retro-resize[data-edge="s"],
+.retro-resize[data-edge="sw"] {
+  bottom: -6px;
+}
+
+.retro-resize[data-edge="e"],
+.retro-resize[data-edge="ne"] {
+  right: -6px;
+}
+
+.retro-resize[data-edge="w"],
+.retro-resize[data-edge="sw"],
+.retro-resize[data-edge="nw"] {
+  left: -6px;
+}
+
+.retro-resize[data-edge="ne"],
+.retro-resize[data-edge="sw"],
+.retro-resize[data-edge="nw"] {
+  width: 14px;
+  height: 14px;
+}
+
+.retro-resize[data-edge="ne"],
+.retro-resize[data-edge="sw"] {
+  cursor: nesw-resize;
+}
+
+.retro-resize[data-edge="nw"] {
+  cursor: nwse-resize;
+}
+
+/* The bottom-right corner is the visible grip: a pixel diagonal inside the window. */
+.retro-resize[data-edge="se"] {
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  display: grid;
+  place-items: end;
+  width: 20px;
+  height: 20px;
+  padding: 3px;
+  background: var(--retro-cream);
+  cursor: nwse-resize;
+}
+
+/* ---------- Wide window: option groups flow into columns ---------- */
+
+@container retro-window (width >= 640px) {
+  /* A grid, not CSS columns: columns overflow sideways once the window has a fixed height. */
+  .retro-body {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    align-items: start;
+    gap: 26px 20px;
+  }
+}
+
+/* ---------- Snow caps ---------- */
+
+.retro-button::before,
+.retro-titlebar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 12px;
+  background: var(--retro-snowcap) 0 0 / 48px 12px repeat-x;
+  pointer-events: none;
+}
+
+@keyframes retro-flurry {
+  to {
+    background-position:
+      36px 120px,
+      -26px 88px;
+  }
+}
+
+/* ---------- Snowball mode ---------- */
+
+.retro-dock {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.retro-snowball {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 3px solid var(--retro-ink);
+  background: var(--retro-paper);
+  box-shadow:
+    inset -3px -3px 0 var(--retro-ice),
+    6px 6px 0 var(--retro-ink);
+  color: var(--retro-ink);
+}
+
+.retro-snowball:hover {
+  translate: -2px -2px;
+  box-shadow:
+    inset -3px -3px 0 var(--retro-ice),
+    8px 8px 0 var(--retro-ink);
+}
+
+.retro-snowball:active {
+  translate: 6px 6px;
+  box-shadow: inset 3px 3px 0 var(--retro-ice);
+}
+
+.retro-snowball[aria-pressed="true"] {
+  background: var(--retro-yellow);
+  box-shadow:
+    inset -3px -3px 0 #d9a92c,
+    6px 6px 0 var(--retro-berry);
+}
+
+/* The big button in the Holiday group. */
+.retro-throw {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin: 0 0 8px;
+  padding: 8px;
+  border: 3px solid var(--retro-ink);
+  background: var(--retro-cream);
+  box-shadow: 3px 3px 0 var(--retro-ink);
+  font: inherit;
+  text-align: left;
+}
+
+.retro-throw:hover {
+  background: var(--retro-yellow);
+}
+
+.retro-throw:active {
+  translate: 3px 3px;
+  box-shadow: none;
+}
+
+.retro-throw .retro-option-text {
+  flex: 1;
+}
+
+.retro kbd {
+  padding: 3px 5px 2px;
+  border: 2px solid var(--retro-ink);
+  background: var(--retro-paper);
+  box-shadow: 2px 2px 0 var(--retro-ink);
+  font-family: "Press Start 2P", monospace;
+  font-size: 9px;
+  line-height: 1;
+}
+
+/* Sits just under the panel, over everything else. Only takes the pointer while armed. */
+.retro.retro-snow-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 2147482990;
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+
+.retro.retro-snow-layer[data-armed] {
+  pointer-events: auto;
+  /* A pixel crosshair. */
+  cursor:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' shape-rendering='crispEdges'%3E%3Cpath fill='%231b2a4a' d='M10 0h4v8h-4zM10 16h4v8h-4zM0 10h8v4H0zM16 10h8v4h-8z'/%3E%3Cpath fill='%23fff' d='M11 1h2v6h-2zM11 17h2v6h-2zM1 11h6v2H1zM17 11h6v2h-6z'/%3E%3C/svg%3E")
+      12 12,
+    crosshair;
+  touch-action: none;
+}
+
+.retro-hud {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100vw - 24px);
+  padding: 6px 6px 6px 10px;
+  border: 3px solid var(--retro-ink);
+  background: var(--retro-paper);
+  box-shadow: 6px 6px 0 var(--retro-ink);
+  translate: -50% 0;
+  white-space: nowrap;
+  animation: retro-boot 200ms steps(3, end);
+}
+
+.retro-hud-title,
+.retro-hud-count,
+.retro-hud-stop {
+  font-family: "Press Start 2P", monospace;
+  font-size: 10px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.retro-hud-count {
+  padding: 4px 6px 3px;
+  background: var(--retro-ink);
+  color: var(--retro-yellow);
+}
+
+.retro-hud-stop {
+  padding: 6px 8px 5px;
+  border: 3px solid var(--retro-ink);
+  background: var(--retro-berry);
+  color: var(--retro-paper);
+}
+
+.retro-hud-stop:active {
+  translate: 2px 2px;
+}
+
+@media (width < 40rem) {
+  .retro-hud-help {
+    display: none;
+  }
+}
+
+/* Drag handle on the launcher. */
+.retro-dock > .retro-button {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.retro-dock > .retro-button:active {
+  cursor: grabbing;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .retro-window,
+  .retro-toast,
+  .retro-titlebar,
+  .retro-hud {
+    animation: none;
+  }
+
+  .retro-button,
+  .retro-button:hover,
+  .retro-button:active,
+  .retro-snowball:hover,
+  .retro-snowball:active,
+  .retro-foot-button:active {
+    translate: none;
+  }
+}

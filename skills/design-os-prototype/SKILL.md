@@ -1,6 +1,6 @@
 ---
 name: "design-os-prototype"
-description: "Build coded Clarity prototypes from Alloy components, from a brief or Design Spec or by porting Figma screens, add a playground, keep the ai-prototypes listing current, and check it's on-system. Use for \"build a prototype\", \"prototype this brief\", \"make this Figma page clickable\", \"add a playground\", \"share my prototype\". Not for: Figma audits (design-os-audit-design-system), prototype to Figma (design-os-prototype-to-figma), or changing Alloy (packages/alloy AGENTS.md)."
+description: "Build coded Clarity prototypes from Alloy components, from a brief or Design Spec or by porting Figma screens, add a playground, keep the ai-prototypes listing current, and check it's on-system. Use for \"build a prototype\", \"prototype this brief\", \"make this Figma page clickable\", \"add a playground\", \"phone view\", \"share my prototype\". Not for: Figma audits (design-os-audit-design-system), prototype to Figma (design-os-prototype-to-figma), or changing Alloy (packages/alloy AGENTS.md)."
 ---
 
 # Design OS: prototype
@@ -89,7 +89,7 @@ When the designer asks for a playground, tweaks, or test controls, add the stand
 2. Install the shared files unchanged, in the default style unless the designer names another.
 3. Write only the prototype's config.
 
-After any build with lists, forms, numbers, or loading data, offer one in a line ("Want a playground so testers can try empty, many, long text, and error states?").
+After any build with lists, forms, numbers, or loading data, offer one in a line ("Want a playground so testers can try empty, many, long text, and error states?"). Every playground includes a Desktop / Phone switch that shows the prototype in a phone frame; when someone asks for a phone or mobile view, that's how to give it.
 
 ## Alloy receipt
 
@@ -125,10 +125,10 @@ From a brief, also include:
 - `references/from-brief.md`: read when the source is a Product Brief or Design Spec. Sources, the question, reference state, the plan, coverage, and Controlled work.
 - `references/self-check.md`: read before saying a prototype is done, or when asked whether a prototype uses Alloy.
 - `references/wires.md`: read when building at wires fidelity (a wireframe, mid-fi, or greyscale prototype). When wires fit, install, scope, and the receipt line.
-- `references/playground.md`: read when adding or changing a playground. The plan, stress-test catalog, and install steps.
+- `references/playground.md`: read when adding or changing a playground, or when asked for a phone or mobile view. The Device switch, the plan, stress-test catalog, and install steps.
 - `references/playground-styles.md`: read when the designer names a playground style, asks for a different look, or wants to save their own as a style. The styles, installing one, and adding one.
 - `references/lessons-archive.md`: older lessons; read when changing setup or the playground files.
-- `assets/playground/`: the shared playground files (`engine.ts`, `provider.tsx`, `panel.tsx`, `playground.css`) and `config.example.ts`; other styles' `panel.tsx` and `playground.css` in `styles/<name>/`. Copy, don't rewrite.
+- `assets/playground/`: the shared playground files (`engine.ts`, `provider.tsx`, `device.tsx`, `panel.tsx`, `playground.css`) and `config.example.ts`; other styles' `panel.tsx` and `playground.css` in `styles/<name>/`, with `styles/snowday/` also installed in every playground for the holiday season. Copy, don't rewrite.
 - `assets/wires/wires.css`: the greyscale wire layer. Copy, don't rewrite.
 - `assets/clarity-logo.svg`: the Clarity wordmark, `currentColor`.
 

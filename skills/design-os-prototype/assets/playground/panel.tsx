@@ -14,7 +14,16 @@ import {
   useRef,
   useState,
 } from "react";
-import { activePreset, type AnySettings, defaultsOf, lockFor, type Option, type Preset } from "./engine";
+import {
+  activePreset,
+  type AnySettings,
+  DEVICES,
+  type Device,
+  defaultsOf,
+  lockFor,
+  type Option,
+  type Preset,
+} from "./engine";
 import { usePlaygroundState } from "./provider";
 
 interface Offset {
@@ -207,6 +216,34 @@ function Control({ option }: { option: Option }) {
   );
 }
 
+function DeviceSwitch() {
+  const { device, setDevice } = usePlaygroundState();
+  if (!device) {
+    return null;
+  }
+  return (
+    <section className="pg-group">
+      <h3 className="pg-group-label">Device</h3>
+      <fieldset className="pg-control pg-control-choice">
+        <div className="pg-chips" role="radiogroup" aria-label="Device">
+          {(Object.entries(DEVICES) as [Device, (typeof DEVICES)[Device]][]).map(([key, choice]) => (
+            <label key={key} className="pg-chip" title={choice.description}>
+              <input
+                type="radio"
+                name="pg-device"
+                checked={device === key}
+                onChange={() => setDevice(key)}
+              />
+              <span>{choice.label}</span>
+            </label>
+          ))}
+        </div>
+        <p className="pg-hint">{DEVICES[device].description}</p>
+      </fieldset>
+    </section>
+  );
+}
+
 function Presets() {
   const { config, settings, update } = usePlaygroundState();
   const presets = (config.presets ?? []) as Preset<AnySettings>[];
@@ -308,6 +345,7 @@ export function PlaygroundPanel() {
         </div>
       </header>
       <div className="pg-body">
+        <DeviceSwitch />
         <Presets />
         {groupsOf(config.options).map(([name, options]) => (
           <section key={name} className="pg-group">
