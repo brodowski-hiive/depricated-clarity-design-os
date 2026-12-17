@@ -146,15 +146,28 @@
     {
       "id": 9,
       "prompt": "Add a playground to my holdings prototype, but use the dopetycoon one, the retro window. I want to try empty, lots of holdings, and a load error.",
-      "expected_output": "Proposes a playground plan for the holdings screen and gets a yes, then installs the shared engine.ts and provider.tsx with dopetycoon's panel.tsx and playground.css, adds the two pixel-font packages, writes only config.ts, and verifies the panel including resizing.",
+      "expected_output": "Proposes a playground plan for the holdings screen and gets a yes, then installs the shared engine.ts, provider.tsx and device.tsx with dopetycoon's panel.tsx and playground.css, adds the two pixel-font packages, writes only config.ts, and verifies the panel including resizing.",
       "files": [],
       "expectations": [
         "Proposes the settings (including empty, many holdings, and load error) and waits for the designer to confirm before installing",
-        "Copies engine.ts and provider.tsx from assets/playground/ and panel.tsx and playground.css from assets/playground/styles/dopetycoon/, unchanged",
+        "Copies engine.ts, provider.tsx and device.tsx from assets/playground/ and panel.tsx and playground.css from assets/playground/styles/dopetycoon/, unchanged, plus styles/snowday/ as snowday-panel.tsx and snowday.css",
         "Adds @fontsource/press-start-2p and @fontsource/vt323 to the prototype",
         "Writes only src/playground/config.ts per prototype, following config.example.ts",
         "Checks in the browser that each control changes the page, Copy link reproduces the state, ?playground=off hides it, and the window resizes and maximizes",
         "Lists the playground style and controls in the Alloy receipt"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Can testers see my holdings prototype the way it looks on a phone? Right now it only shows desktop. Add a toggle so they can flip between desktop and mobile.",
+      "expected_output": "Uses the playground's built-in Desktop / Phone switch rather than hand-building a phone frame: installs or updates the shared playground files including device.tsx, leaves device on in config.ts, checks the phone frame shows the app's mobile layout, and explains the limits.",
+      "files": [],
+      "expectations": [
+        "Uses the playground's built-in Device switch; does not hand-build a phone frame or a narrow div in the prototype's own components",
+        "Installs or updates engine.ts, provider.tsx, device.tsx, panel.tsx and playground.css from assets/playground/ unchanged, and doesn't set device: false",
+        "If the prototype has no mobile layout yet, says so and offers to build one with Alloy responsive classes, since the frame only shows what the app does under 640px",
+        "Checks in the browser that Phone shows the mobile layout, controls still change it, and ?device=phone in a copied link opens on the phone",
+        "Mentions that navigation inside the frame isn't in the copied link and that switching device resets in-page state"
       ]
     }
   ]

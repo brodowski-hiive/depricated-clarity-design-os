@@ -3,8 +3,10 @@
  * from the playground plan the designer approved; it's the only playground
  * file that changes per prototype.
  *
- * Group order in the panel: Scenario (presets) first, then groups in the order
- * they first appear below. Keep to: Data, States, Content, Design, Access.
+ * Group order in the panel: Device and Scenario (presets) first, then groups
+ * in the order they first appear below. Keep to: Data, States, Content,
+ * Design, Access. The Desktop / Phone switch is built in; add `device: false`
+ * only for a prototype the designer says is desktop-only.
  */
 import { definePlayground } from "./engine";
 

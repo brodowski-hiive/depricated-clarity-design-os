@@ -19,6 +19,8 @@ import {
 import {
   activePreset,
   type AnySettings,
+  DEVICES,
+  type Device,
   defaultsOf,
   lockFor,
   type Option,
@@ -392,6 +394,30 @@ function Control({ option }: { option: Option }) {
   );
 }
 
+function DeviceSwitch() {
+  const { device, setDevice } = usePlaygroundState();
+  if (!device) {
+    return null;
+  }
+  return (
+    <section className="retro-group" data-accent={3}>
+      <h3 className="retro-group-label">Device</h3>
+      <div role="radiogroup" aria-label="Device">
+        {(Object.entries(DEVICES) as [Device, (typeof DEVICES)[Device]][]).map(([key, choice]) => (
+          <RadioRow
+            key={key}
+            name="retro-device"
+            label={choice.label}
+            description={choice.description}
+            checked={device === key}
+            onChange={() => setDevice(key)}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function Presets() {
   const { config, settings, update } = usePlaygroundState();
   const presets = (config.presets ?? []) as Preset<AnySettings>[];
@@ -521,6 +547,7 @@ export function PlaygroundPanel() {
       <p className="retro-shortcut">~ opens and closes</p>
 
       <div className="retro-body">
+        <DeviceSwitch />
         <Presets />
         {groupsOf(config.options).map(([name, options], index) => (
           <section

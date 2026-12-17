@@ -28,6 +28,10 @@
   "should_trigger": true
  },
  {
+  "query": "add a desktop / mobile toggle to my prototype so people can see the phone layout",
+  "should_trigger": true
+ },
+ {
   "query": "audit my Figma frame for detached components",
   "should_trigger": false
  },
