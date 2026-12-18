@@ -44,7 +44,7 @@ A prototype exists to get a reaction. Two things make that reaction worth having
    - A brief or Design Spec: run **From a brief** (below) and build from the plan the person confirmed.
 5. **Self-check.** Run `references/self-check.md` and fix what it finds.
 6. **Render it and look:** page loads, zero console errors, Alloy styles visibly applied.
-7. **Share (ai-prototypes).** Update `prototype.json` to match what was built (`in-review`, plus any Figma, brief or Linear link), offer a directory screenshot, then open the PR per the repo's agent instructions file. Give the person the PR link and a one-line listing preview to correct, and say it appears in the directory once the PR merges.
+7. **Share (ai-prototypes).** Update `prototype.json` to match what was built (`in-review`, plus any Figma, brief or Linear link), offer a directory screenshot, then open the PR per the repo's agent instructions file. Give the person the PR link and a one-line listing preview to correct, and say it appears in the directory once the PR merges. If it's going out for review, offer comments on it in one line (`design-os-prototype-comments`).
 
 Prototype-only extras (animations, demo controls) are fine. Keep them in their own clearly named files and list them as Custom.
 

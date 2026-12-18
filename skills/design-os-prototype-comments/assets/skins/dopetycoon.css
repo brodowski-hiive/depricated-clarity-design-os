@@ -1,0 +1,376 @@
+/*
+ * Comments skin: dopetycoon. Matches the dopetycoon playground (retro pixel
+ * window, Press Start 2P + VT323, teal striped title bar, chunky ink shadows).
+ *
+ * Use it:   import "./comment-skins/dopetycoon.css";   <PrototypeComments skin="dopetycoon" />
+ * Preview:  add ?comments-skin=dopetycoon to the URL.
+ * Needs:    pnpm add @fontsource/press-start-2p @fontsource/vt323
+ *
+ * Every rule is scoped to .pc-root[data-skin="dopetycoon"], so it only applies
+ * when this skin is picked. Properties the base marks !important need it here too.
+ */
+@import "@fontsource/press-start-2p/latin-400.css";
+@import "@fontsource/vt323/latin-400.css";
+
+.pc-root[data-skin="dopetycoon"] {
+  --pc-text: #3b2a2a;
+  --pc-text-2: #3b2a2a;
+  --pc-muted: #8a6f63;
+  --pc-line: #3b2a2a;
+  --pc-line-2: #e2c9ab;
+  --pc-hover: #fdf0dc;
+  --pc-blue: #ef8a3c;
+  --pc-blue-off: #f3c7a2;
+  --pc-red: #e8456b;
+  --pc-ring: #3b2a2a;
+
+  --dt-ink: #3b2a2a;
+  --dt-cream: #fbe8d3;
+  --dt-paper: #fff6ea;
+  --dt-teal: #6bbfb4;
+  --dt-orange: #ef8a3c;
+  --dt-yellow: #ffd966;
+  --dt-pink: #f4a6c0;
+  --dt-lilac: #c9b8e8;
+  --dt-pixel: "Press Start 2P", monospace;
+
+  font: 18px/18px "VT323", monospace;
+  -webkit-font-smoothing: none;
+}
+
+.pc-root[data-skin="dopetycoon"] b {
+  font-weight: 400;
+  color: #b4462f;
+}
+
+/* ── Shared window chrome: panel, composer, name prompt, screenshot ── */
+
+.pc-root[data-skin="dopetycoon"] .pc-panel,
+.pc-root[data-skin="dopetycoon"] .pc-composer,
+.pc-root[data-skin="dopetycoon"] .pc-name,
+.pc-root[data-skin="dopetycoon"] .pc-shot {
+  border: 3px solid var(--dt-ink);
+  border-radius: 0;
+  background: var(--dt-cream);
+  box-shadow: 8px 8px 0 var(--dt-ink);
+  animation: pc-dt-boot 240ms steps(4, end);
+}
+
+@keyframes pc-dt-boot {
+  from {
+    scale: 0.6;
+    opacity: 0;
+  }
+}
+
+/* Teal striped title bar, like an old OS window. */
+.pc-root[data-skin="dopetycoon"] .pc-panel-head {
+  padding: 4px 6px;
+  border-bottom: 3px solid var(--dt-ink);
+  background: var(--dt-teal)
+    repeating-linear-gradient(to bottom, transparent 0 3px, rgb(59 42 42 / 12%) 3px 4px);
+}
+
+.pc-root[data-skin="dopetycoon"] .pc-panel-head::before {
+  display: none;
+}
+
+.pc-root[data-skin="dopetycoon"] .pc-head-title {
+  padding-top: 0;
+}
+
+/* The JSX says "Comments"; the skin renames it. */
+.pc-root[data-skin="dopetycoon"] .pc-title {
+  font-size: 0;
+}
+
+.pc-root[data-skin="dopetycoon"] .pc-title::after {
+  padding: 4px 6px 3px;
+  background: var(--dt-teal);
+  content: "Comments.exe";
+  font: 11px/1 var(--dt-pixel);
+  text-transform: uppercase;
+}
+
+.pc-root[data-skin="dopetycoon"] .pc-icon-btn {
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--dt-ink) !important;
+  border-radius: 0;
+  background: var(--dt-cream) !important;
+  box-shadow: inset -2px -2px 0 #e2c9ab;
+}
+
+.pc-root[data-skin="dopetycoon"] .pc-icon-btn:hover:not(:disabled) {
+  background: var(--dt-yellow) !important;
+}
+
+.pc-root[data-skin="dopetycoon"] .pc-head-side {
+  gap: 6px;
+}
+
+.pc-root[data-skin="dopetycoon"] .pc-toast {
+  border: 2px solid var(--dt-ink);
+  border-radius: 0;
+  background: var(--dt-yellow);
+  color: var(--dt-ink);
+  font: 8px/1.4 var(--dt-pixel);
+}
+
+/* ── Tabs ── */
+
+.pc-root[data-skin="dopetycoon"] .pc-tabs {
+  gap: 8px;
+  margin: 0;
+  padding: 10px 12px 0;
+  border-bottom: 3px solid var(--dt-ink);
+  background: #efe6fb;
+}
+
+.pc-root[data-skin="dopetycoon"] .pc-tab {
+  margin-bottom: -3px !important;
+  padding: 7px 10px 5px !important;
+  border: 3px solid var(--dt-ink) !important;
+  background: var(--dt-paper) !important;
+  color: var(--dt-ink) !important;
+  font: 9px/1 var(--dt-pixel) !important;
+  text-transform: uppercase;
+}
+
+.pc-root[data-skin="dopetycoon"] .pc-tab.is-on {
+  border-bottom-color: var(--dt-cream) !important;
+  background: var(--dt-cream) !important;
+}
+
+/* ── List ── */
+
+.pc-root[data-skin="dopetycoon"] .pc-scroll {
+  background-color: var(--dt-cream);
+}
+
+.pc-root[data-skin="dopetycoon"] .pc-hearts {
+  margin: 10px 12px 4px;
+  padding: 4px 0;
+  border: 3px solid var(--dt-ink);
+  background: #fde3ec;
+  box-shadow: 4px 4px 0 var(--dt-ink);
+}
+
+.pc-root[data-skin="dopetycoon"] .pc-hearts-row:hover,
+.pc-root[data-skin="dopetycoon"] .pc-item:hover,
+.pc-root[data-skin="dopetycoon"] .pc-item.is-focus {
+  background: var(--dt-yellow);
+}
+
+.pc-root[data-skin="dopetycoon"] .pc-item-meta,
+.pc-root[data-skin="dopetycoon"] .pc-meta-btn,
+.pc-root[data-skin="dopetycoon"] .pc-thread-toggle {
+  font-size: 15px !important;
+  font-weight: 400 !important;
+}
+
+.pc-root[data-skin="dopetycoon"] .pc-meta-btn:hover {
+  color: var(--dt-orange) !important;
+  text-decoration: underline;
+}
+
+.pc-root[data-skin="dopetycoon"] .pc-thread-line {
+  height: 3px;
+  background: var(--dt-ink);
+}
+
+.pc-root[data-skin="dopetycoon"] .pc-shot-thumb {
+  border: 3px solid var(--dt-ink);
+  border-radius: 0;
+  box-shadow: 3px 3px 0 var(--dt-ink);
+}
+
+.pc-root[data-skin="dopetycoon"] .pc-empty-title {
+  font: 12px/1.4 var(--dt-pixel);
+  text-transform: uppercase;
+}
+
+/* ── Avatars: square, pixel-bordered ── */
+
+.pc-root[data-skin="dopetycoon"] .pc-avatar {
+  border-radius: 0;
+  font-family: var(--dt-pixel);
+  font-size: 9px !important;
+  font-weight: 400;
+}
+
+.pc-root[data-skin="dopetycoon"] .pc-ring {
+  padding: 3px;
+  border-radius: 0;
+}
+
+.pc-root[data-skin="dopetycoon"] .pc-ring > .pc-avatar {
+  box-shadow: none;
+}
+
+/* ── Hearts ── */
+
+.pc-root[data-skin="dopetycoon"] .pc-burst svg {
+  stroke: var(--dt-ink);
+  stroke-width: 2px;
+}
+
+.pc-root[data-skin="dopetycoon"] .pc-burst {
+  filter: drop-shadow(6px 6px 0 var(--dt-ink));
+}
+
+/* ── Pins & outline ── */
+
+.pc-root[data-skin="dopetycoon"] .pc-outline {
+  border: 3px dashed var(--dt-ink);
+  border-radius: 0;
+  background: rgb(255 217 102 / 25%);
+}
+
+.pc-root[data-skin="dopetycoon"] .pc-outline-label {
+  border: 2px solid var(--dt-ink);
+  border-radius: 0;
+  background: var(--dt-yellow);
+  color: var(--dt-ink);
+  font: 9px/14px var(--dt-pixel);
+}
+
+.pc-root[data-skin="dopetycoon"] .pc-pin {
+  border: 3px solid var(--dt-ink);
+  border-radius: 0;
+  background: var(--dt-paper) !important;
+  box-shadow: 3px 3px 0 var(--dt-ink);
+}
+
+.pc-root[data-skin="dopetycoon"] .pc-pin-heart {
+  border: 3px solid var(--dt-ink);
+  border-radius: 0;
+  box-shadow: 3px 3px 0 var(--dt-ink);
+  font: 9px/1 var(--dt-pixel) !important;
+}
+
+/* ── Composer & inputs ── */
+
+.pc-root[data-skin="dopetycoon"] .pc-composer textarea,
+.pc-root[data-skin="dopetycoon"] .pc-reply-input textarea {
+  font: 18px/18px "VT323", monospace;
+}
+
+.pc-root[data-skin="dopetycoon"] .pc-composer-target {
+  font-size: 15px;
+}
+
+.pc-root[data-skin="dopetycoon"] .pc-post {
+  font: 9px/1 var(--dt-pixel) !important;
+  text-transform: uppercase;
+}
+
+.pc-root[data-skin="dopetycoon"] .pc-fake-input,
+.pc-root[data-skin="dopetycoon"] .pc-reply-input,
+.pc-root[data-skin="dopetycoon"] .pc-name-input {
+  border: 3px solid var(--dt-ink) !important;
+  border-radius: 0;
+  background: #fff;
+  box-shadow: inset 2px 2px 0 #d9cdbf;
+}
+
+.pc-root[data-skin="dopetycoon"] .pc-panel-foot {
+  border-top: 3px solid var(--dt-ink);
+  background: var(--dt-paper);
+}
+
+.pc-root[data-skin="dopetycoon"] .pc-reply-bar {
+  border-top: 3px solid var(--dt-ink);
+  background: var(--dt-lilac);
+  color: var(--dt-ink);
+  font-size: 15px;
+}
+
+.pc-root[data-skin="dopetycoon"] .pc-local {
+  background: var(--dt-paper);
+  font-size: 14px;
+}
+
+.pc-root[data-skin="dopetycoon"] .pc-kbd {
+  border: 2px solid var(--dt-ink);
+  border-radius: 0;
+  background: var(--dt-paper);
+  color: var(--dt-ink);
+  font: 8px/14px var(--dt-pixel);
+}
+
+/* ── The pill: a chunky yellow launcher button ── */
+
+.pc-root[data-skin="dopetycoon"] .pc-pill {
+  height: 48px;
+  border: 3px solid var(--dt-ink);
+  border-radius: 0;
+  background: var(--dt-yellow) !important;
+  box-shadow:
+    inset -3px -3px 0 #e0b23c,
+    inset 3px 3px 0 #fff2c2,
+    6px 6px 0 var(--dt-ink);
+  font: 12px/1 var(--dt-pixel);
+  transition: none;
+}
+
+.pc-root[data-skin="dopetycoon"] .pc-pill:hover {
+  translate: -2px -2px;
+  transform: none;
+  box-shadow:
+    inset -3px -3px 0 #e0b23c,
+    inset 3px 3px 0 #fff2c2,
+    8px 8px 0 var(--dt-ink);
+}
+
+.pc-root[data-skin="dopetycoon"] .pc-pill.is-active {
+  background: var(--dt-teal) !important;
+  color: var(--dt-ink) !important;
+}
+
+.pc-root[data-skin="dopetycoon"] .pc-pill-stat,
+.pc-root[data-skin="dopetycoon"] .pc-pill-label {
+  font: 10px/1 var(--dt-pixel);
+}
+
+/* ── Name prompt & screenshot viewer ── */
+
+.pc-root[data-skin="dopetycoon"] .pc-scrim {
+  background: rgb(59 42 42 / 45%);
+}
+
+.pc-root[data-skin="dopetycoon"] .pc-name-title {
+  font: 13px/1.4 var(--dt-pixel);
+  text-transform: uppercase;
+}
+
+.pc-root[data-skin="dopetycoon"] .pc-name-sub {
+  font-size: 17px;
+}
+
+.pc-root[data-skin="dopetycoon"] .pc-name-btn {
+  height: 40px;
+  border: 3px solid var(--dt-ink);
+  border-radius: 0;
+  background: var(--dt-orange);
+  box-shadow: inset -3px -3px 0 #c96a24;
+  color: var(--dt-ink);
+  font: 10px/1 var(--dt-pixel);
+  text-transform: uppercase;
+}
+
+.pc-root[data-skin="dopetycoon"] .pc-name-btn:disabled {
+  background: var(--dt-paper);
+  box-shadow: none;
+  opacity: 0.7;
+}
+
+.pc-root[data-skin="dopetycoon"] .pc-shot img {
+  border-bottom: 3px solid var(--dt-ink);
+}
+
+.pc-root[data-skin="dopetycoon"] .pc-link {
+  color: #b4462f;
+  font-weight: 400;
+  text-decoration: underline;
+}

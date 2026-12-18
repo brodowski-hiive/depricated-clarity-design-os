@@ -1,7 +1,7 @@
 {
   "name": "clarity-design-os",
   "displayName": "Clarity Design OS",
-  "version": "1.9.2",
+  "version": "1.12.0",
   "description": "Clarity's design operating system: mocks and prototypes, design review, design-system audits, Figma hygiene, and design-team triage.",
   "icon": "./assets/icon.png",
   "author": {

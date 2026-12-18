@@ -1,0 +1,56 @@
+{
+  "skill_name": "design-os-prototype-comments",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm sharing my offer-floors prototype with the PM and a couple of stakeholders tomorrow. Can people leave comments on it directly instead of in Slack? Only I need to be able to export them.",
+      "expected_output": "Adds the comment layer to apps/offer-floors in ai-prototypes: copies comments.tsx, comments.css and comments-api.ts unchanged, adds prototype_comments.sql as the next migration, adds modern-screenshot, connects a D1 database if there is none, runs pnpm types and applies the migration locally, mounts the API at /api/comments before the /api/* 404, and renders <PrototypeComments owners={[the person's email]} /> once in the root component with the default skin. Verifies in a browser (C turns on comment mode, a comment posts with a screenshot, reload keeps it, no 'Saved in this browser only'), opens or updates the PR per the repo's instructions, checks the shared link after the preview deploys, and ends with the receipt and the one-line share instruction.",
+      "files": [],
+      "expectations": [
+        "The three asset files are copied unchanged, not rewritten",
+        "The migration uses the next free number in migrations/",
+        "The API is mounted at /api/comments before the /api/* 404 and the page route",
+        "owners is set to the person's email only",
+        "Uses the default skin without asking, because there's no playground",
+        "Checks the shared link for 'Saved in this browser only' after the preview deploys",
+        "Ends with a receipt: installed files, owners, checks, share line"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Add comments to the fund-offerings prototype. It has the dopetycoon playground, so make them match.",
+      "expected_output": "Installs the layer as usual and the dopetycoon skin: copies assets/skins/dopetycoon.css to src/components/comment-skins/, confirms the @fontsource packages are present (they come with the dopetycoon playground), imports the skin next to the component, and renders <PrototypeComments skin=\"dopetycoon\" owners={…} />. Asks who owns it. Verifies the retro window in the pill, panel, comment box and screenshot viewer.",
+      "files": [],
+      "expectations": [
+        "Uses the dopetycoon skin without asking which skin",
+        "Copies the skin file unchanged and imports it",
+        "Does not add or change any rule in comments.tsx or comments.css for the look",
+        "Asks who should see Copy all and Download"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Here's the export from the referral discounts prototype. Go through the comments and fix what you can.\n\n# Comments on Referral discounts\nhttps://… · 3 open, 1 resolved, 4 hearts\n\n## Open\n1. **button \"Grant discount\"** on `/referral-discounts` · reviewer A\n   > Should say who approved it\n   - ↳ **reviewer B**: only for discounts over 20%\n2. **General** on `/referral-discounts` · reviewer C\n   > Too many columns on small screens\n3. **tab \"Claimed\"** on `/referral-discounts` · reviewer A · ♥ 3\n   > Default to this tab\n\n## Resolved\n1. **link \"Export\"** on `/referral-discounts` · reviewer B\n   > Rename to Download CSV\n\n## Hearts\n- ♥ 4 · **row \"Account 1042\"** on `/referral-discounts` · …",
+      "expected_output": "Reads Open only and leaves Resolved 1 alone. Reads comment 1 with its reply, so the approver shows only for discounts over 20%. Finds each element by visible text. Groups and proposes: 1 (approver over 20%) and 3 (default tab; three likes show it's wanted) as changes; 2 (columns on small screens) needs a design call on which columns to drop, so asks or offers design-os-design-decisions. Treats hearts as signal, not tasks. After the agreed changes, reports 'Open 1 and 3 are done' so the owner can resolve them.",
+      "files": [],
+      "expectations": [
+        "Does not act on the Resolved section",
+        "Applies the reply's narrowing (only over 20%) to comment 1",
+        "Treats likes and hearts as signal, not as tasks",
+        "Confirms before deciding which columns to drop",
+        "Reports done comments by section and number"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Can you add comments to my prototype? It's just an HTML file on my desktop, I open it in the browser.",
+      "expected_output": "Explains that shared comments need a server and database, which ai-prototypes apps have; on a plain file the layer would keep each reviewer's comments in their own browser only. Offers to move the prototype into ai-prototypes (design-os-prototype's listing reference) and add comments there. Doesn't install a layer that silently loses comments.",
+      "files": [],
+      "expectations": [
+        "Says comments won't be shared without the app's server and database",
+        "Offers to move the prototype into ai-prototypes",
+        "Does not claim comments will be shared from a plain HTML file"
+      ]
+    }
+  ]
+}

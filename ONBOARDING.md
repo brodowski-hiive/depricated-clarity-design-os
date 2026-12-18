@@ -1,6 +1,6 @@
 # Getting started with Design OS
 
-Design OS is a plugin for Claude that adds design skills: coded prototypes built from Alloy, Figma audits, realistic mock data, edge-case stress tests, pattern research, eng handoff prep, and a "what needs my attention" digest.
+Design OS is a plugin for Claude that adds design skills: coded prototypes built from Alloy, comments on prototypes, Figma audits, realistic mock data, edge-case stress tests, pattern research, eng handoff prep, and a "what needs my attention" digest.
 
 Setup takes about 15 minutes. You don't need to know git or use a terminal.
 
@@ -58,6 +58,7 @@ Start a new chat and type one of these:
 | `stress test this screen` + a Figma link | Edge cases: long names, huge numbers, empty states |
 | `how do competitors handle a data room?` | Pattern research across 15+ products, with links |
 | `build a prototype of this` + a Figma link or brief | A clickable prototype built from real Alloy components |
+| `add comments to my prototype` | Reviewers press C and click anything to comment on the shared link; you export it all and ask Claude to go through it |
 
 The [README](README.md) lists every skill.
 

@@ -1,0 +1,46 @@
+[
+ {
+  "query": "add comments to my prototype so stakeholders can leave feedback on the link",
+  "should_trigger": true
+ },
+ {
+  "query": "can people click on things in my prototype and leave notes?",
+  "should_trigger": true
+ },
+ {
+  "query": "here's the comments export from the fee flows prototype, go through them",
+  "should_trigger": true
+ },
+ {
+  "query": "make the prototype comments match my dopetycoon playground",
+  "should_trigger": true
+ },
+ {
+  "query": "the comments on my prototype say saved in this browser only, why?",
+  "should_trigger": true
+ },
+ {
+  "query": "I want hearts and replies on my prototype like Instagram comments",
+  "should_trigger": true
+ },
+ {
+  "query": "build me a clickable prototype of the tender offer flow",
+  "should_trigger": false
+ },
+ {
+  "query": "add a playground to my prototype so testers can try empty and error states",
+  "should_trigger": false
+ },
+ {
+  "query": "reply to the comments on my Figma file",
+  "should_trigger": false
+ },
+ {
+  "query": "share my prototype with the team and get it in the directory",
+  "should_trigger": false
+ },
+ {
+  "query": "review this mock and tell me what's confusing",
+  "should_trigger": false
+ }
+]
